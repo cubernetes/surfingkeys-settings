@@ -53,3 +53,13 @@ api.iunmap('<Ctrl-a>');
 // - callback_to_parse_suggestion default null
 // - only_this_site_key default "o"
 // - options default null
+
+api.mapkey('gl', 'Automatically click the submit button if there is only one on the page', () => {
+    let allSubmitButtons = document.querySelectorAll('input[type="submit"]');
+    if (allSubmitButtons.length == 1)
+        allSubmitButtons[0].click();
+    else {
+        console.log('Cannot auto-submit! There is more than one submit button on the page!');
+        console.log(allSubmitButtons);
+    }
+});

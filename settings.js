@@ -56,8 +56,12 @@ api.iunmap('<Ctrl-a>');
 
 api.mapkey('gl', 'Automatically click the submit button if there is only one on the page', () => {
     let allSubmitButtons = document.querySelectorAll('input[type="submit"]');
+    if (allSubmitButtons === null || allSubmitButtons)
+        allSubmitButtons = document.querySelectorAll('button[type="submit"]');
     if (allSubmitButtons.length == 1)
         allSubmitButtons[0].click();
+    if (allSubmitButtons.length == 0)
+        console.log('Cannot auto-submit! There is no submit button on the page!');
     else {
         console.log('Cannot auto-submit! There is more than one submit button on the page!');
         console.log(allSubmitButtons);

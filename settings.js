@@ -5,7 +5,7 @@ api.mapkey('<Ctrl-y>', 'Toggle inline hyperlink display', () => {
             delete a.dataset.originalInnerHtml
         } else {
             a.dataset.originalInnerHtml = a.innerHTML;
-            a.textContent = a.href
+            a.textContent = `[${a.textContent}](${a.href})`
         }
     });
 });

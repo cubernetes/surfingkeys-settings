@@ -1,4 +1,4 @@
-api.mapkey('<Ctrl-y>', 'Show me the money', function() {
+api.mapkey('<Ctrl-y>', 'Toggle inline hyperlink display', () => {
     document.querySelectorAll('a[href]').forEach(a => {
         if (a.dataset.originalInnerHtml) {
             a.innerHTML = a.dataset.originalInnerHtml;

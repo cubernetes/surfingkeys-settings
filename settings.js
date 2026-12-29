@@ -1,5 +1,13 @@
 api.mapkey('<Ctrl-y>', 'Show me the money', function() {
-    api.Front.showPopup('a well-known phrase uttered by characters in the 1996 film Jerry Maguire (Escape to close).');
+    document.querySelectorAll('a[href]').forEach(a => {
+        if (a.dataset.originalInnerHtml) {
+            a.innerHTML = a.dataset.originalInnerHtml;
+            delete a.dataset.originalInnerHtml
+        } else {
+            a.dataset.originalInnerHtml = a.innerHTML;
+            a.textContent = a.href
+        }
+    });
 });
 
 api.addSearchAlias(
